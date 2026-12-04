@@ -17,7 +17,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
@@ -31,7 +31,7 @@
   const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
 
   const updateActiveNav = () => {
-    const scrollPos = window.scrollY + 120;
+    const scrollPos = window.scrollY + 110;
     let activeId = "";
     for (const section of sections) {
       if (section.offsetTop <= scrollPos) {
@@ -39,38 +39,15 @@
       }
     }
     navLinks.forEach((link) => {
-      const isMatch = link.getAttribute("href") === `#${activeId}`;
-      link.classList.toggle("is-active", isMatch);
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${activeId}`);
     });
   };
 
   window.addEventListener("scroll", updateActiveNav, { passive: true });
   updateActiveNav();
 
-  // Publication category filter
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const pubItems = document.querySelectorAll(".pub-item");
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter || "all";
-
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-
-      pubItems.forEach((item) => {
-        const match = filter === "all" || item.dataset.category === filter;
-        item.classList.toggle("is-hidden", !match);
-      });
-    });
-  });
-
   // Copy BibTeX to clipboard
-  const copyButtons = document.querySelectorAll(".copy-bib-btn");
-  copyButtons.forEach((btn) => {
+  document.querySelectorAll(".copy-bib-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const bib = btn.dataset.bibtex || "";
       if (!bib) return;
